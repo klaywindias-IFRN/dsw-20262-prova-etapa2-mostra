@@ -11,16 +11,35 @@
         <p class="descricao">Preencha os dados do projeto e informe os integrantes da equipe.</p>
     </header>
 
+     {% csrf_token %}
     <form class="formulario" method="post">
 
         <!-- Erros gerais: do formulário do projeto e do conjunto de integrantes -->
         <div class="erros-gerais">
+            {% if form.non_field_errors %}
+                <ul>
+                    {% for erro in form.non_field_errors %}
+                        <li>{{ erro ("Nenhum integrante informado") }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% if formset.non_form_errors %}
+                <ul>
+                    {% for erro in formset.non_form_errors %}
+                        <li>{{ erro }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
         </div>
 
+       
         <div class="campo">
-            {{ form.titulo.label_tag }}
-            {{ form.titulo }}
-            {{ form.titulo.errors }}
+            {{ form.banner.label_tag }}
+            {{ form.banner }}
+            {{ form.banner.errors }}
+            <form class="formulario" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
         </div>
 
         <div class="campo">
@@ -46,7 +65,7 @@
             {{ form.coorientador }}
             {{ form.coorientador.errors }}
         </div>
-
+        
         <!-- Campo do banner (imagem do projeto), com os seus erros -->
 
         <h2>Integrantes</h2>

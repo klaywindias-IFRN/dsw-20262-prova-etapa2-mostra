@@ -1,13 +1,33 @@
 from django.shortcuts import get_object_or_404, render
 
 from .models import Projeto
+from django.views.generic import DetailView
 
 
-def index(request):
-    projetos = Projeto.objects.all()
-    return render(request, "projetos/index.html", {"projetos": projetos})
+class ProjetoDetailView(DetailView):
+    model = Projeto
+    template_name = 'projetos/projeto_detail.html'
+    context_object_name = 'projeto'
+    
 
+class ProjetoListView(DetailView):
+    model = Projeto
+    template_name = 'projetos/index.html'
+    context_object_name = 'projetos'   
+    
+    
+class ProjetoDetailView(DetailView):   
+    model = Projeto
+    template_name = 'projetos/projeto_detail.html'
+    context_object_name = 'projeto'
 
-def detalhe(request, pk):
-    projeto = get_object_or_404(Projeto, pk=pk)
-    return render(request, "projetos/projeto_detail.html", {"projeto": projeto})
+class ProjetoListView(DetailView):
+    model = Projeto
+    template_name = 'projetos/index.html'
+    context_object_name = 'projetos'    
+    
+class ProjetoDeleteView(DetailView):
+    model = Projeto
+    template_name = 'projetos/projeto_confirm_delete.html'
+    context_object_name = 'projeto'
+    

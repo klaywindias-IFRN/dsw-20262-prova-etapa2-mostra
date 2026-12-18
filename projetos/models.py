@@ -1,5 +1,7 @@
 from django.conf import settings
 from django.db import models
+from .validators import valida_tamanho_arquivo
+from django.core.validators import FileExtensionValidator
 
 
 class Projeto(models.Model):
@@ -23,7 +25,16 @@ class Projeto(models.Model):
         related_name="projetos",
         null=True,
         editable=False,
+    
     )
+    banner = models.ImageField("banner",
+                               upload_to="banners/",
+                               blank=True, null=True,
+                               validators=[
+                             FileExtensionValidator(allowed_extensions=["jpg", "jpeg", "png"]), valida_tamanho_arquivo,
+    ],                 
+    )
+ 
 
     class Meta:
         ordering = ["titulo"]

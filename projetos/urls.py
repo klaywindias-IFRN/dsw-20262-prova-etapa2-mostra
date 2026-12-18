@@ -5,6 +5,9 @@ from . import views
 app_name = "projetos"
 
 urlpatterns = [
-    path("", views.index, name="index"),
-    path("<int:pk>/", views.detalhe, name="detalhe"),
+    path("", views.ProjetoListView.as_view(), name="index"),
+    path("<int:pk>/", views.ProjetoDetailView.as_view(), name="detalhe"),
+    
+    
 ]
+

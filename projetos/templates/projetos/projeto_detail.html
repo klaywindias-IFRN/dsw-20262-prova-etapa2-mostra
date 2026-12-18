@@ -11,11 +11,15 @@
         <p class="descricao">Cadastrado por {{ projeto.autor|default:"—" }} em {{ projeto.criado_em|date:"d/m/Y" }}</p>
     </header>
 
-    <!--
-        Banner do projeto: exibir a imagem cadastrada (com o título no alt),
-        dentro de <div class="detalhe-banner">, SOMENTE se o projeto tiver banner.
-        A imagem deve usar a classe "banner".
-    -->
+ 
+    {% if projeto.banner %}
+        <img class="banner" src="{{ projeto.banner.url }}" alt="{{ projeto.titulo }}">
+    {% else %}
+        <div 
+            class="banner sem-imagem">Projeto sem banner.
+        </div>
+    {% endif %}
+    
 
     <dl class="numeros ficha">
         <div>
@@ -60,6 +64,7 @@
     <!-- Os botões Editar e Excluir só devem aparecer para o autor do projeto -->
     <div class="acoes">
         <a class="botao" href="#">Editar</a>
+        <a class="novo projeto" href="#">Novo projeto</a>
         <a class="botao perigo" href="#">Excluir</a>
     </div>
 {% endblock %}

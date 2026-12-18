@@ -3,6 +3,9 @@
 import django.core.validators
 import projetos.validators
 from django.db import migrations, models
+from django.conf import settings
+from django.core.validators import FileExtensionValidator
+
 
 
 class Migration(migrations.Migration):

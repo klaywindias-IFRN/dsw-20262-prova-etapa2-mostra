@@ -1,33 +1,44 @@
 from django.shortcuts import get_object_or_404, render
 
+from django.views.generic import ListView, DetailView, CreateView, UpdateView,DeleteView
+
+from django.contrib.auth.mixins import LoginRequiredMixin
+
+from django.urls import reverse, reverse_lazy
+
 from .models import Projeto
-from django.views.generic import DetailView
+
+from .forms import ProjetoModelForm, IntegranteFormSet
+
+from .mixins import ProjetoIntegranteFormsetMixin
+
+class ProjetoListView(ListView):
+    model = Projeto
+    template_name = "projetos/index.html"
+    context_object_name = "projetos"
 
 
 class ProjetoDetailView(DetailView):
     model = Projeto
-    template_name = 'projetos/projeto_detail.html'
-    context_object_name = 'projeto'
-    
+    template_name = "projetos/projeto_detail.html"
+    context_object_name = "projeto"
 
-class ProjetoListView(DetailView):
+class ProjetoCreateView(ProjetoIntegranteFormsetMixin, LoginRequiredMixin, CreateView):
     model = Projeto
-    template_name = 'projetos/index.html'
-    context_object_name = 'projetos'   
-    
-    
-class ProjetoDetailView(DetailView):   
-    model = Projeto
-    template_name = 'projetos/projeto_detail.html'
-    context_object_name = 'projeto'
+    form_class = ProjetoModelForm
+    template_name = "projetos/projeto_form.html"
 
-class ProjetoListView(DetailView):
+    def get_success_url(self):
+        return reverse("projetos:detalhe", kwargs={"pk", self.object.pk})
+
+class ProjetoUpdateView(ProjetoIntegranteFormsetMixin, LoginRequiredMixin, UpdateView):
     model = Projeto
-    template_name = 'projetos/index.html'
-    context_object_name = 'projetos'    
-    
-class ProjetoDeleteView(DetailView):
+    form_class = ProjetoModelForm
+    template_name = "projetos/projeto_form.html"
+
+    def get_success_url(self):
+        return reverse("projetos:detalhe", kwargs={"pk": self.object.pk})
+
+class ProjetoDeleteView(LoginRequiredMixin, DeleteView):
     model = Projeto
-    template_name = 'projetos/projeto_confirm_delete.html'
-    context_object_name = 'projeto'
-    
+    success_url = reverse_lazy("projetos:index")

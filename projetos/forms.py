@@ -1,32 +1,22 @@
 from django import forms
-
+from django.forms import ModelForm, inlineformset_factory
 from .models import Integrante, Projeto
+from django.core.exceptions import ValidationError
 
-
-class ProjetoForm(forms.ModelForm):
+class ProjetoModelForm(ModelForm):
     class Meta:
         model = Projeto
-        fields = '__all__'
-        widgets = {
-            'titulo': forms.TextInput(attrs={'class': 'form-control'}),
-            'resumo': forms.Textarea(attrs={'class': 'form-control'}),
-            'area': forms.Select(attrs={'class': 'form-control'}),
-            'orientador': forms.Select(attrs={'class': 'form-control'}),
-            'coorientador': forms.Select(attrs={'class': 'form-control'}),
-            'data_inicio': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
-            'data_fim': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
-        }
-        banner = forms.ImageField(required=False, widget=forms.ClearableFileInput(attrs={'class': 'form-control-file'}))
-        
-        
+        fields = ['titulo', 'resumo', 'area', 'orientador', 'coorientador', 'banner']
 
-class IntegranteFormSet(forms.ModelForm):
-    class Meta:
-        model = Integrante
-        fields = '__all__'
-        widgets = {
-            'nome': forms.TextInput(attrs={'class': 'form-control'}),
-            'matricula': forms.TextInput(attrs={'class': 'form-control'}),
-        }
+        def clean_titulo(self):
+            titulo = self.cleaned_data["titulo"]
+            if titulo == titulo.upper():
+                raise ValidationError("Mensagem do Sistema: O título não pode ser escrito todo em letras maiusculas.")
 
-
+IntegranteFormSet = inlineformset_factory(
+    Projeto,
+    Integrante,
+    fields = ['nome', 'matricula'],
+    extra=2,
+    min_num=1
+)
